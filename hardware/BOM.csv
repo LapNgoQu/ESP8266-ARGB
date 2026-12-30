@@ -1,0 +1,10 @@
+Nhóm,Linh kiện,Số lượng,Thông số và cách chọn
+Điều khiển,NodeMCU ESP8266,1,ESP-12E/F flash 4 MB
+Tải,Dây LED hạt gạo,2,5 V LED1903 3 dây tối đa 500 bóng mỗi dây 0.3 W/bóng
+Nguồn,Nguồn DC ổn áp 5 V,Theo bố trí,Theo tải và điểm cấp nguồn. 500 bóng tương ứng 150 W hoặc 30 A theo định mức
+Phân phối,Dây nguồn đầu nối và cầu chì DC,Theo từng nhánh,Chọn theo dòng nhánh chiều dài dây sụt áp và dòng cho phép của đầu nối
+Giao tiếp,74AHCT125 DIP-14,1,Phương án đệm mức DATA 3.3 V lên 5 V
+Giao tiếp,Tụ gốm 100 nF,1,Đặt sát chân 14 và 7 của IC
+Giao tiếp,Điện trở kéo lên 10 kΩ,1,Từ D1/OE tới 3V3 khi dùng IC
+Giao tiếp,Điện trở nối tiếp DATA,2,330 Ω mỗi cổng làm giá trị khởi đầu
+Nạp,Cáp USB dữ liệu,1,Đúng cổng USB trên NodeMCU

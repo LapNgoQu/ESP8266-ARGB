@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noel 1903 · Đấu chân NodeMCU</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ee;color:#163b36;font:16px/1.52 system-ui,Arial,sans-serif}main{max-width:850px;margin:auto;padding:20px}header{background:#123f38;color:white;border-radius:20px;padding:22px}h1,h2,p{margin:0}h1{line-height:1.2;margin:8px 0;font-size:clamp(22px,4vw,31px)}header span{color:#ffdf98;letter-spacing:.09em;font-size:12px;font-weight:bold}header p{color:#e1f3ed;font-size:14px}h2{font-size:19px;margin:20px 0 10px}p{font-size:15px}section,.note{border-radius:16px;background:white;border:1px solid #d5e1dc;padding:16px}.note{background:#fff3d8;border-color:#f1dbb3;color:#714619;margin:14px 0}.ic{display:grid;grid-template-columns:1fr 34px 62px 34px 1fr;align-items:center;text-align:center;font-size:14px;gap:7px 0;position:relative;margin:20px 0 15px}.chip{position:relative;background:#183435;color:#fff;grid-row:1/8;grid-column:3;align-self:stretch;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:.15em;font-weight:700;border-radius:6px}.chip:before{content:'';position:absolute;top:0;left:calc(50% - 10px);border-radius:0 0 10px 10px;background:white;width:20px;height:10px}.chip:after{content:'';position:absolute;top:15px;left:7px;border-radius:50%;background:white;width:5px;height:5px}.ic b{display:grid;place-items:center;height:34px;background:#e7ebe9;color:#24423e}.ic div{padding:0 8px}.ic div:nth-of-type(odd){text-align:right}.ic div:nth-of-type(even){text-align:left}.ic .one,.ic .two,.ic .gate{font-weight:700}.ic b.one{background:#b9e1d2}.ic b.two{background:#c2e5ff}.ic b.gate{background:#ffe2a4}.one{color:#006244}.two{color:#185b91}.gate{color:#8e5406}.red{color:#a02f24}.desc{text-align:center;color:#566d63;font-size:13px}.wire{padding:10px 0;display:grid;grid-template-columns:92px auto;gap:10px;font-size:15px}.wire+.wire{border-top:1px solid #dee4de}.list{display:grid;gap:12px}label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input{accent-color:#116245;width:18px;height:18px;flex-shrink:0;margin-top:3px}input:checked+span{color:#517867}footer{text-align:center;margin:16px auto;color:#516a65;font-size:13px}a{color:#135d48}
+@media(max-width:500px){main{padding:12px}section,header,.note{padding:14px}.ic{grid-template-columns:1fr 26px 44px 26px 1fr;font-size:12px}.ic div{padding:0 4px}.wire{grid-template-columns:65px auto;font-size:14px}.list{font-size:14px}}@media print{main{padding:0;max-width:none}body{font-size:13px;background:white}header{padding:10px}section{padding:8px}*{print-color-adjust:exact}h2{margin:8px 0 4px;font-size:16px}.wire,.note{font-size:13px;padding:6px}.ic{gap:4px 0;margin:10px 0}.ic b{height:25px}.list{gap:4px}.note{margin:8px 0}}
+</style>
+<main><header><span>NOEL 1903 · ESP8266 · V1.2</span><h1>Đấu hai dây LED vào NodeMCU</h1><p>ESP-12E / ESP-12F · 5 V · UCS1903 · 1–500 bóng mỗi dây</p></header>
+<div class="note"><b>Ngắt nguồn trước khi đấu.</b> Nếu chuyển từ ESP32-C3, tháo GND khỏi chân 1 và 4 của IC trước khi nối D1. Bỏ điện trở kéo xuống ở chân 5. Giữ D4 ở mức cao và D8 ở mức thấp khi khởi động.</div>
+<h2>Vị trí chân 74AHCT125</h2>
+<section><p class="desc">Nhìn IC từ trên xuống, khuyết hướng lên. Dấu chấm đánh dấu chân 1.</p>
+<div class="ic"><span class="chip">SN74AHCT125</span>
+<div class="gate">D1 · /1OE</div><b class="gate">1</b><b class="red">14</b><div class="red">+5 V</div>
+<div class="one">D8 · 1A</div><b class="one">2</b><b>13</b><div>GND</div>
+<div class="one">1Y → Dây 1</div><b class="one">3</b><b>12</b><div>GND</div>
+<div class="gate">D1 · /2OE</div><b class="gate">4</b><b>11</b><div>Để hở</div>
+<div class="two">D4 · 2A</div><b class="two">5</b><b>10</b><div>GND</div>
+<div class="two">2Y → Dây 2</div><b class="two">6</b><b>9</b><div>GND</div>
+<div>GND</div><b>7</b><b>8</b><div>Để hở</div>
+</div>
+<div class="wire"><b class="one">Dây 1</b><span>D8 (GPIO15) → chân 2. Chân 3 → 330 Ω → DIN 1.</span></div>
+<div class="wire"><b class="two">Dây 2</b><span>D4 (GPIO2) → chân 5. Chân 6 → 330 Ω → DIN 2.</span></div>
+<div class="wire"><b class="gate">Cho phép</b><span>D1 (GPIO5) → chân 1 và 4 nối chung. Kéo điểm này lên <b>3V3</b> qua một điện trở 10 kΩ.</span></div>
+<div class="wire"><b>Đầu DIN</b><span>Mỗi DIN có một điện trở 10 kΩ xuống GND, ở phía LED sau điện trở 330 Ω.</span></div>
+<div class="wire"><b>Nguồn IC</b><span>Chân 14 nhận 5 V. Đặt tụ gốm 100 nF giữa chân 14 và 7 sát IC. Nối chung GND mạch, IC và nguồn LED.</span></div></section>
+<h2>Kiểm tra trước khi bật</h2>
+<section class="list">
+<label><input type="checkbox"><span>Không có GPIO nào nối vào 5 V. Không nối trực tiếp chân 1 hoặc 4 xuống GND.</span></label>
+<label><input type="checkbox"><span>Cấp nguồn tải riêng, có cầu chì cho từng nhánh. Với 0,3 W/bóng, 500 bóng có thể cần 30 A. Không đưa dòng này qua board, cổng USB hoặc một đầu dây hạt gạo.</span></label>
+<label><input type="checkbox"><span>Nạp đúng bản ESP8266 4 MB. Nối đoạn LED ngắn vào DIN đúng chiều và thử từng dây với giới hạn sáng thấp trước khi tăng tải.</span></label>
+</section><footer><a href="Huong-dan-NodeMCU.md">Hướng dẫn đầy đủ</a> · <a href="https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf">Thông số IC</a> · <a href="https://arduino-esp8266.readthedocs.io/en/3.1.2/boards.html">Chân khởi động</a></footer></main></html>
