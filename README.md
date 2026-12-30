@@ -15,6 +15,4 @@ V1.3 hỗ trợ 1–500 bóng mỗi dây, mặc định 20 bóng mỗi dây, 32 
 
 ## Lưu lên GitHub
 
-Giải nén gói rồi đưa toàn bộ nội dung vào thư mục gốc của repository. README.md nằm ở cấp ngoài cùng. Mật khẩu Wi-Fi nhà được nhập trên mạch khi cấu hình.
-
 # ESP8266-ARGB
